@@ -1,0 +1,28 @@
+[tool.poetry]
+name = "oximeter-reader"
+version = "0.1.0"
+description = "Pulse oximeter camera reader with text detection"
+authors = ["Your Name <your.email@example.com>"]
+readme = "README.md"
+packages = [{include = "oximeter_reader", from = "src"}]
+
+[tool.poetry.dependencies]
+python = "^3.9"
+opencv-python = "^4.8.0"
+numpy = "^1.24.0"
+pillow = "^10.0.0"
+pytesseract = "^0.3.10"
+pyyaml = "^6.0"
+click = "^8.1.0"
+
+[tool.poetry.group.dev.dependencies]
+pytest = "^7.4.0"
+black = "^23.0.0"
+flake8 = "^6.0.0"
+
+[tool.poetry.scripts]
+oximeter-reader = "oximeter_reader.main:main"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"

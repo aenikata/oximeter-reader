@@ -1,0 +1,30 @@
+camera:
+  fps: 30
+  height: 480
+  index: 0
+  width: 640
+ocr:
+  confidence_threshold: 50
+  preprocess: true
+  tesseract_config: --oem 3 --psm 8 -c tessedit_char_whitelist=0123456789.%SpO2BPM
+output:
+  debug_image_path: debug_images
+  log_detections: true
+  save_debug_images: false
+regions:
+  bpm:
+    bbox:
+    - 402
+    - 212
+    - 140
+    - 116
+    description: BPM
+    enabled: true
+  spo2:
+    bbox:
+    - 48
+    - 198
+    - 153
+    - 114
+    description: SpO2
+    enabled: true

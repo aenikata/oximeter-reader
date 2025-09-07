@@ -1,0 +1,32 @@
+# Example configuration file for oximeter-reader
+# Copy this to config.yaml and customize as needed
+
+camera:
+  index: 0          # Camera index (0 for default camera)
+  width: 640        # Camera resolution width
+  height: 480       # Camera resolution height
+  fps: 30           # Frames per second
+
+ocr:
+  # Tesseract configuration optimized for oximeter displays
+  tesseract_config: '--oem 3 --psm 8 -c tessedit_char_whitelist=0123456789.%SpO2BPM'
+  preprocess: true  # Enable image preprocessing for better OCR
+  confidence_threshold: 50  # Minimum confidence for text detection
+
+# Detection regions - configure using --configure flag
+regions:
+  # Example regions (replace with your own using configuration mode)
+  spo2:
+    bbox: [100, 50, 80, 30]    # [x, y, width, height]
+    description: "SpO2 percentage reading"
+    enabled: true
+  
+  pulse_rate:
+    bbox: [200, 50, 80, 30]    # [x, y, width, height]
+    description: "Pulse rate in BPM"
+    enabled: true
+
+output:
+  log_detections: true        # Log detected text to console
+  save_debug_images: false    # Save preprocessed images for debugging
+  debug_image_path: 'debug_images'  # Directory for debug images
